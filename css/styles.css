@@ -1,0 +1,193 @@
+/* Remember Together — dementia-friendly base styles.
+   Calm colours, large text, high contrast, big clear buttons. */
+
+:root {
+  --bg: #f5f0e6;          /* soft cream */
+  --surface: #ffffff;
+  --text: #22333b;        /* deep slate */
+  --text-soft: #4a5b63;
+  --primary: #3e7c68;     /* calm green-teal */
+  --primary-dark: #2e5e4e;
+  --accent: #d69b3d;      /* warm amber */
+  --border: #ddd4c4;
+  --radius: 12px;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; }
+html.large-text { font-size: 24px; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Screen modes (manual device selector) */
+body.mode-computer .container { max-width: 1200px; }
+body.mode-tablet .container { max-width: 760px; }
+body.mode-phone .container { max-width: 460px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+.controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* ---------- Navigation ---------- */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0 0.75rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.site-nav a:hover,
+.site-nav a:focus {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ---------- Device selector ---------- */
+.device-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0 0.9rem;
+  flex-wrap: wrap;
+}
+
+.device-bar span { font-weight: 600; color: var(--text-soft); }
+
+.device-bar button {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.device-bar button.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+}
+.btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+.btn-ghost:hover, .btn-ghost:focus { border-color: var(--primary); color: var(--primary-dark); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover, .btn-primary:focus { background: var(--primary-dark); }
+
+/* ---------- Home ---------- */
+.hero { padding: 2rem 0 0.75rem; }
+.hero .welcome {
+  color: var(--primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.9rem;
+  margin: 0 0 0.25rem;
+}
+.hero h1 { font-size: 2rem; margin: 0 0 0.5rem; }
+.hero p { font-size: 1.15rem; color: var(--text-soft); max-width: 42rem; }
+.hero .pick { margin-top: 1.25rem; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  padding: 1rem 0 2rem;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h2 { margin: 0 0 0.4rem; font-size: 1.25rem; color: var(--primary-dark); }
+.card p { margin: 0; color: var(--text-soft); }
+.card:hover, .card:focus { border-color: var(--primary); }
+
+/* ---------- Page content ---------- */
+.page { padding: 1.5rem 0 2rem; }
+.page h1 { font-size: 1.8rem; margin: 0 0 0.5rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.5rem 0;
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+  color: var(--text-soft);
+}
+.disclaimer-title { font-weight: 700; margin: 0 0 0.25rem; color: var(--text); }
+.disclaimer { margin: 0; font-size: 0.95rem; }
+
+/* ---------- Accessibility ---------- */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Responsive fallback for small screens */
+@media (max-width: 640px) {
+  .site-nav a { flex: 1 1 45%; text-align: center; }
+}

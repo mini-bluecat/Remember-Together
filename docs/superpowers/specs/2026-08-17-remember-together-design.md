@@ -71,15 +71,12 @@ Shared files: `css/styles.css`, `js/app.js` (navigation + toggles), `js/translat
 ### Emergency
 24. Emergency info page (static)
 
-## The 7 phases (built separately, in order)
+## The 4 phases (built separately, in order)
 
-1. **Foundation** — home page, navigation, language toggle, device/mode selector, dementia-friendly base design, disclaimer.
-2. **Learn** — the 4 education pages in both languages.
-3. **Care guides + emergency** — daily care routines, resource directory, caregiver self-care, emergency page.
-4. **Caregiver tools 1** — editable home safety checklist, medication reminder, "what to do when…" search.
-5. **Caregiver tools 2** — 15-question questionnaire → personalised daily plan, knowledge test, daily routine planner.
-6. **Memory** — "Today" board, custom photo memory cards, reminiscence gallery.
-7. **Activities** — mood quiz, writing practice, simple games, music.
+1. **Foundation** — home page, navigation, language toggle (EN/中文), device selector, large-text mode, dementia-friendly base design, disclaimer.
+2. **Reading pages** — all the static text pages: Learn (what is dementia, stages, communication, behaviour) + care guides (daily routines, self-care) + resource directory + emergency.
+3. **Caregiver tools** — editable home safety checklist, medication reminder, "what to do when…" search, 15-question questionnaire → daily plan, knowledge test, daily routine planner.
+4. **Memory & activities** — "Today" board, custom photo memory cards, reminiscence gallery, mood check (5 questions), writing practice, simple games, music.
 
 ## Bilingual system
 

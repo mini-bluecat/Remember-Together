@@ -1,0 +1,137 @@
+// app.js — shared shell for every page: header/nav injection, and the three
+// global controls (language, device/screen mode, large text). Preferences are
+// remembered in localStorage via RTStorage.
+(function (global) {
+  'use strict';
+
+  var LANG_KEY = 'rt.lang';
+  var MODE_KEY = 'rt.mode';
+  var LARGE_KEY = 'rt.largetext';
+
+  function currentLang() { return RTStorage.get(LANG_KEY, 'en'); }
+  function currentMode() { return RTStorage.get(MODE_KEY, 'computer'); }
+  function currentLarge() { return RTStorage.get(LARGE_KEY, false); }
+
+  // Swap every [data-i18n] element to the chosen language.
+  function applyLanguage(lang) {
+    var t = RTTranslations[lang] || RTTranslations.en;
+    global.document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hant' : 'en');
+
+    global.document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (t[key] != null) el.textContent = t[key];
+    });
+    global.document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      if (t[key] != null) el.setAttribute('placeholder', t[key]);
+    });
+
+    // The language button always shows the *other* language.
+    global.document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+      btn.textContent = lang === 'zh' ? RTTranslations.en['toggle.language'] : RTTranslations.zh['toggle.language'];
+    });
+  }
+
+  // Apply the chosen screen mode (Computer / Tablet / Phone).
+  function applyMode(mode) {
+    var body = global.document.body;
+    body.classList.remove('mode-computer', 'mode-tablet', 'mode-phone');
+    body.classList.add('mode-' + mode);
+
+    global.document.querySelectorAll('[data-device]').forEach(function (btn) {
+      var active = btn.getAttribute('data-device') === mode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  // Toggle larger text on/off.
+  function applyLarge(on) {
+    global.document.documentElement.classList.toggle('large-text', on);
+
+    global.document.querySelectorAll('[data-large-toggle]').forEach(function (btn) {
+      var t = RTTranslations[currentLang()] || RTTranslations.en;
+      btn.textContent = on ? t['toggle.largeText.on'] : t['toggle.largeText.off'];
+    });
+  }
+
+  function headerHTML() {
+    return '' +
+      '<div class="header-bar">' +
+      '  <a class="brand" href="index.html"><span data-i18n="brand.name">Remember Together</span></a>' +
+      '  <div class="controls">' +
+      '    <button class="btn btn-ghost" type="button" data-large-toggle data-i18n="toggle.largeText.off">Larger text: Off</button>' +
+      '    <button class="btn btn-ghost" type="button" data-lang-toggle>中文</button>' +
+      '  </div>' +
+      '</div>' +
+      '<nav class="site-nav" aria-label="Main navigation">' +
+      '  <a href="index.html" data-i18n="nav.home">Home</a>' +
+      '  <a href="learn.html" data-i18n="nav.learn">Learn</a>' +
+      '  <a href="care.html" data-i18n="nav.care">Care tools</a>' +
+      '  <a href="memory.html" data-i18n="nav.memory">Memory</a>' +
+      '  <a href="activities.html" data-i18n="nav.activities">Activities</a>' +
+      '  <a href="emergency.html" data-i18n="nav.emergency">Emergency</a>' +
+      '</nav>' +
+      '<div class="device-bar" role="group" aria-label="Screen size">' +
+      '  <span data-i18n="device.label">Screen:</span>' +
+      '  <button type="button" data-device="computer" data-i18n="device.computer">Computer</button>' +
+      '  <button type="button" data-device="tablet" data-i18n="device.tablet">Tablet</button>' +
+      '  <button type="button" data-device="phone" data-i18n="device.phone">Phone</button>' +
+      '</div>';
+  }
+
+  function footerHTML() {
+    return '' +
+      '<p class="disclaimer-title" data-i18n="footer.disclaimer.title">Please note</p>' +
+      '<p class="disclaimer" data-i18n="footer.disclaimer">This website gives general information. It is not medical advice. Always talk to a doctor or nurse about health decisions.</p>';
+  }
+
+  // Put the shared header/footer into each page's placeholders.
+  function mountShared() {
+    var headerEl = global.document.querySelector('[data-header]');
+    var footerEl = global.document.querySelector('[data-footer]');
+    if (headerEl) headerEl.innerHTML = headerHTML();
+    if (footerEl) footerEl.innerHTML = footerHTML();
+  }
+
+  function bindControls() {
+    global.document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = currentLang() === 'en' ? 'zh' : 'en';
+        RTStorage.set(LANG_KEY, next);
+        applyLanguage(next);
+        applyLarge(currentLarge()); // refresh the large-text label into the new language
+      });
+    });
+
+    global.document.querySelectorAll('[data-device]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-device');
+        RTStorage.set(MODE_KEY, mode);
+        applyMode(mode);
+      });
+    });
+
+    global.document.querySelectorAll('[data-large-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var on = !currentLarge();
+        RTStorage.set(LARGE_KEY, on);
+        applyLarge(on);
+      });
+    });
+  }
+
+  function init() {
+    mountShared();
+    applyLanguage(currentLang());
+    applyMode(currentMode());
+    applyLarge(currentLarge());
+    bindControls();
+  }
+
+  if (global.document.readyState === 'loading') {
+    global.document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})(window);
