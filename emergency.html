@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Emergency · Remember Together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -13,7 +16,56 @@
 
   <main class="container page">
     <h1 data-i18n="nav.emergency">Emergency</h1>
-    <p data-i18n="comingsoon">This section is coming soon.</p>
+    <p class="intro" data-i18n="emergency.intro">What to do in a difficult moment, and trusted organisations that can help.</p>
+
+    <section class="topic">
+      <h2 data-i18n="emergency.h">In an emergency</h2>
+      <h3 data-i18n="emergency.wander.h">If they wander and get lost</h3>
+      <ul>
+        <li data-i18n="emergency.wander.1">Call your local emergency number right away</li>
+        <li data-i18n="emergency.wander.2">Have a recent photo and a description of what they are wearing ready</li>
+        <li data-i18n="emergency.wander.3">Know places they used to visit</li>
+      </ul>
+      <h3 data-i18n="emergency.fall.h">If they fall or are hurt</h3>
+      <ul>
+        <li data-i18n="emergency.fall.1">Do not move them if they are badly hurt</li>
+        <li data-i18n="emergency.fall.2">Call for medical help</li>
+      </ul>
+      <h3 data-i18n="emergency.sick.h">If they suddenly seem unwell or very confused</h3>
+      <ul>
+        <li data-i18n="emergency.sick.1">Call a doctor or emergency services</li>
+        <li data-i18n="emergency.sick.2">Tell them about any medicines the person takes</li>
+      </ul>
+      <h3 data-i18n="emergency.prepare.h">Be prepared</h3>
+      <ul>
+        <li data-i18n="emergency.prepare.1">Keep a recent photo handy</li>
+        <li data-i18n="emergency.prepare.2">Keep a list of medicines</li>
+        <li data-i18n="emergency.prepare.3">Know the doctor's phone number</li>
+      </ul>
+    </section>
+
+    <section class="topic">
+      <h2 data-i18n="emergency.resources.h">Useful organisations</h2>
+      <p data-i18n="emergency.resources.intro">These trusted organisations offer more information and support.</p>
+      <ul class="resources">
+        <li class="resource">
+          <a href="https://www.alz.org/" target="_blank" rel="noopener">Alzheimer's Association</a>
+          <span data-i18n="resources.1.desc">Helpline, support groups, and care guides.</span>
+        </li>
+        <li class="resource">
+          <a href="https://www.alzheimers.org.uk/" target="_blank" rel="noopener">Alzheimer's Society</a>
+          <span data-i18n="resources.2.desc">Plain-language guides about dementia.</span>
+        </li>
+        <li class="resource">
+          <a href="https://www.dementiauk.org/" target="_blank" rel="noopener">Dementia UK</a>
+          <span data-i18n="resources.3.desc">Support from specialist dementia nurses.</span>
+        </li>
+        <li class="resource">
+          <a href="https://www.alzheimers.gov/" target="_blank" rel="noopener">Alzheimers.gov</a>
+          <span data-i18n="resources.4.desc">Government information on care and support.</span>
+        </li>
+      </ul>
+    </section>
   </main>
 
   <footer class="site-footer">

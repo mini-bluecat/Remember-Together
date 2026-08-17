@@ -26,9 +26,9 @@
       if (t[key] != null) el.setAttribute('placeholder', t[key]);
     });
 
-    // The language button always shows the *other* language.
+    // The language button shows the language you can switch *to*.
     global.document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
-      btn.textContent = lang === 'zh' ? RTTranslations.en['toggle.language'] : RTTranslations.zh['toggle.language'];
+      btn.textContent = t['toggle.language'];
     });
   }
 
@@ -55,23 +55,35 @@
     });
   }
 
+  // Which page is this, for marking the active nav link.
+  function currentPage() {
+    var seg = global.location.pathname.split('/').pop();
+    if (!seg || seg.indexOf('.html') === -1) return 'index.html';
+    return seg;
+  }
+
+  function navLink(href, key, label) {
+    var current = href === currentPage() ? ' aria-current="page"' : '';
+    return '<a href="' + href + '"' + current + ' data-i18n="' + key + '">' + label + '</a>';
+  }
+
   function headerHTML() {
     return '' +
       '<div class="header-bar">' +
       '  <a class="brand" href="index.html"><span data-i18n="brand.name">Remember Together</span></a>' +
+      '  <nav class="site-nav" aria-label="Main navigation">' +
+      navLink('index.html', 'nav.home', 'Home') +
+      navLink('learn.html', 'nav.learn', 'Learn') +
+      navLink('care.html', 'nav.care', 'Care tools') +
+      navLink('memory.html', 'nav.memory', 'Memory') +
+      navLink('activities.html', 'nav.activities', 'Activities') +
+      navLink('emergency.html', 'nav.emergency', 'Emergency') +
+      '  </nav>' +
       '  <div class="controls">' +
       '    <button class="btn btn-ghost" type="button" data-large-toggle data-i18n="toggle.largeText.off">Larger text: Off</button>' +
       '    <button class="btn btn-ghost" type="button" data-lang-toggle>中文</button>' +
       '  </div>' +
       '</div>' +
-      '<nav class="site-nav" aria-label="Main navigation">' +
-      '  <a href="index.html" data-i18n="nav.home">Home</a>' +
-      '  <a href="learn.html" data-i18n="nav.learn">Learn</a>' +
-      '  <a href="care.html" data-i18n="nav.care">Care tools</a>' +
-      '  <a href="memory.html" data-i18n="nav.memory">Memory</a>' +
-      '  <a href="activities.html" data-i18n="nav.activities">Activities</a>' +
-      '  <a href="emergency.html" data-i18n="nav.emergency">Emergency</a>' +
-      '</nav>' +
       '<div class="device-bar" role="group" aria-label="Screen size">' +
       '  <span data-i18n="device.label">Screen:</span>' +
       '  <button type="button" data-device="computer" data-i18n="device.computer">Computer</button>' +
