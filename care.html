@@ -16,9 +16,54 @@
 
   <main class="container page">
     <h1 data-i18n="nav.care">Care tools</h1>
-    <p class="intro" data-i18n="care.intro">Practical everyday guides to help you care for someone with dementia — and to care for yourself too.</p>
+    <p class="intro" data-i18n="care.intro">Plans, checklists, reminders, and guides to help you care for someone with dementia — and to care for yourself too.</p>
 
-    <section class="topic">
+    <p class="jump-h" data-i18n="care.jump.h">Jump to a tool:</p>
+    <nav class="jumpnav" aria-label="Tools on this page">
+      <a href="#planner" data-i18n="care.jump.planner">Routine planner</a>
+      <a href="#routines" data-i18n="care.jump.routines">Daily care routines</a>
+      <a href="#meds" data-i18n="care.jump.meds">Medications</a>
+      <a href="#checklist" data-i18n="care.jump.checklist">Safety checklist</a>
+      <a href="#whatwhen" data-i18n="care.jump.whatwhen">What to do when…</a>
+      <a href="#questionnaire" data-i18n="care.jump.questionnaire">Personal care plan</a>
+      <a href="#test" data-i18n="care.jump.test">Knowledge test</a>
+      <a href="#selfcare" data-i18n="care.jump.selfcare">Self-care</a>
+    </nav>
+
+    <!-- Daily routine planner -->
+    <section class="topic" id="planner">
+      <h2 data-i18n="planner.h">Daily routine planner</h2>
+      <p data-i18n="planner.intro">Build a simple plan for the day. Add activities to each part of the day.</p>
+      <div class="planner-grid">
+        <div class="planner-col">
+          <h3 data-i18n="planner.morning">Morning</h3>
+          <ul class="planner-list" id="planner-morning"></ul>
+          <div class="addrow">
+            <input class="input" id="planner-input-morning" data-i18n-placeholder="planner.add.placeholder" type="text" />
+            <button class="btn btn-soft" type="button" data-add="morning" data-i18n="planner.add.btn">Add</button>
+          </div>
+        </div>
+        <div class="planner-col">
+          <h3 data-i18n="planner.afternoon">Afternoon</h3>
+          <ul class="planner-list" id="planner-afternoon"></ul>
+          <div class="addrow">
+            <input class="input" id="planner-input-afternoon" data-i18n-placeholder="planner.add.placeholder" type="text" />
+            <button class="btn btn-soft" type="button" data-add="afternoon" data-i18n="planner.add.btn">Add</button>
+          </div>
+        </div>
+        <div class="planner-col">
+          <h3 data-i18n="planner.evening">Evening</h3>
+          <ul class="planner-list" id="planner-evening"></ul>
+          <div class="addrow">
+            <input class="input" id="planner-input-evening" data-i18n-placeholder="planner.add.placeholder" type="text" />
+            <button class="btn btn-soft" type="button" data-add="evening" data-i18n="planner.add.btn">Add</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily care routines (static) -->
+    <section class="topic" id="routines">
       <h2 data-i18n="care.routines.h">Daily care routines</h2>
       <p data-i18n="care.routines.intro">A steady routine helps a person with dementia feel calm and safe.</p>
       <h3 data-i18n="care.routines.meal.h">Mealtimes</h3>
@@ -46,7 +91,66 @@
       </ul>
     </section>
 
-    <section class="topic">
+    <!-- Medication reminders -->
+    <section class="topic" id="meds">
+      <h2 data-i18n="meds.h">Medication reminders</h2>
+      <p data-i18n="meds.intro">Keep a simple list of medicines and when to give them.</p>
+      <ul class="med-list" id="meds-list"></ul>
+      <div class="addrow">
+        <input class="input" id="med-name" data-i18n-placeholder="meds.name.placeholder" type="text" aria-label="Medicine name" />
+        <input class="input" id="med-time" data-i18n-placeholder="meds.time.placeholder" type="text" aria-label="When" />
+        <input class="input" id="med-note" data-i18n-placeholder="meds.note.placeholder" type="text" aria-label="Note" />
+        <button class="btn btn-primary" type="button" id="meds-add" data-i18n="meds.add.btn">Add medicine</button>
+      </div>
+    </section>
+
+    <!-- Home safety checklist -->
+    <section class="topic" id="checklist">
+      <h2 data-i18n="checklist.h">Home safety checklist</h2>
+      <p data-i18n="checklist.intro">Tick each safety item you have done. Add your own items below.</p>
+      <ul class="checklist" id="checklist-list"></ul>
+      <div class="addrow">
+        <input class="input" id="checklist-input" data-i18n-placeholder="checklist.add.placeholder" type="text" />
+        <button class="btn btn-soft" type="button" id="checklist-add" data-i18n="checklist.add.btn">Add</button>
+      </div>
+    </section>
+
+    <!-- What to do when… -->
+    <section class="topic" id="whatwhen">
+      <h2 data-i18n="whatwhen.h">What to do when…</h2>
+      <p data-i18n="whatwhen.intro">Type a word such as “wandering”, “angry”, or “bath” to find advice.</p>
+      <input class="input search-input" id="ww-input" data-i18n-placeholder="whatwhen.search.placeholder" type="search" />
+      <div class="ww-results" id="ww-results"></div>
+    </section>
+
+    <!-- Personal care plan (questionnaire) -->
+    <section class="topic" id="questionnaire">
+      <h2 data-i18n="q.h">Personal care plan</h2>
+      <p data-i18n="q.intro">Answer these 15 questions to get a suggested daily plan for the person you care for.</p>
+      <div id="q-list"></div>
+      <p class="q-msg" id="q-msg" role="status"></p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="q-submit" data-i18n="q.submit">Make my plan</button>
+        <button class="btn btn-ghost" type="button" id="q-reset" data-i18n="q.reset">Start again</button>
+      </div>
+      <div id="q-result"></div>
+    </section>
+
+    <!-- Knowledge test -->
+    <section class="topic" id="test">
+      <h2 data-i18n="test.h">Caregiver knowledge test</h2>
+      <p data-i18n="test.intro">A short, easy quiz to check your understanding. Just learning, no pressure.</p>
+      <div id="test-list"></div>
+      <p class="q-msg" id="test-msg" role="status"></p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="test-submit" data-i18n="test.submit">Check my answers</button>
+        <button class="btn btn-ghost" type="button" id="test-reset" data-i18n="test.reset">Try again</button>
+      </div>
+      <div id="test-result"></div>
+    </section>
+
+    <!-- Self-care (static) -->
+    <section class="topic" id="selfcare">
       <h2 data-i18n="care.selfcare.h">Looking after yourself</h2>
       <p data-i18n="care.selfcare.intro">Caring for someone with dementia is hard. Looking after yourself is not selfish — it helps you both.</p>
       <h3 data-i18n="care.selfcare.signs">Watch for these signs of burnout:</h3>
@@ -73,5 +177,11 @@
   <script src="js/storage.js"></script>
   <script src="js/translations.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/meds.js"></script>
+  <script src="js/checklist.js"></script>
+  <script src="js/whatwhen.js"></script>
+  <script src="js/questionnaire.js"></script>
+  <script src="js/knowledge.js"></script>
 </body>
 </html>

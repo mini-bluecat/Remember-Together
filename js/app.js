@@ -30,6 +30,9 @@
     global.document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
       btn.textContent = t['toggle.language'];
     });
+
+    // Let feature scripts re-render dynamic (JS-built) content in the new language.
+    global.document.dispatchEvent(new global.CustomEvent('rt:langchange', { detail: { lang: lang } }));
   }
 
   // Apply the chosen screen mode (Computer / Tablet / Phone).

@@ -109,7 +109,7 @@
       'learn.behaviour.repeat.2': 'Gently change the topic or offer an activity',
 
       // ----- Care tools page (static parts) -----
-      'care.intro': 'Practical everyday guides to help you care for someone with dementia — and to care for yourself too.',
+      'care.intro': 'Plans, checklists, reminders, and guides to help you care for someone with dementia — and to care for yourself too.',
       'care.routines.h': 'Daily care routines',
       'care.routines.intro': 'A steady routine helps a person with dementia feel calm and safe.',
       'care.routines.meal.h': 'Mealtimes',
@@ -164,7 +164,72 @@
       'resources.1.desc': 'Helpline, support groups, and care guides.',
       'resources.2.desc': 'Plain-language guides about dementia.',
       'resources.3.desc': 'Support from specialist dementia nurses.',
-      'resources.4.desc': 'Government information on care and support.'
+      'resources.4.desc': 'Government information on care and support.',
+
+      // ----- Care tools: interactive -----
+      'common.delete': 'Delete',
+
+      'care.jump.h': 'Jump to a tool:',
+      'care.jump.planner': 'Routine planner',
+      'care.jump.meds': 'Medications',
+      'care.jump.checklist': 'Safety checklist',
+      'care.jump.whatwhen': 'What to do when…',
+      'care.jump.questionnaire': 'Personal care plan',
+      'care.jump.test': 'Knowledge test',
+      'care.jump.routines': 'Daily care routines',
+      'care.jump.selfcare': 'Self-care',
+
+      'planner.h': 'Daily routine planner',
+      'planner.intro': 'Build a simple plan for the day. Add activities to each part of the day.',
+      'planner.morning': 'Morning',
+      'planner.afternoon': 'Afternoon',
+      'planner.evening': 'Evening',
+      'planner.add.placeholder': 'Add an activity…',
+      'planner.add.btn': 'Add',
+
+      'meds.h': 'Medication reminders',
+      'meds.intro': 'Keep a simple list of medicines and when to give them.',
+      'meds.name': 'Medicine name',
+      'meds.name.placeholder': 'e.g. Donepezil',
+      'meds.time': 'When',
+      'meds.time.placeholder': 'e.g. 8:00 morning',
+      'meds.note': 'Note (optional)',
+      'meds.note.placeholder': 'e.g. with food',
+      'meds.add.btn': 'Add medicine',
+      'meds.empty': 'No medicines added yet.',
+
+      'checklist.h': 'Home safety checklist',
+      'checklist.intro': 'Tick each safety item you have done. Add your own items below.',
+      'checklist.add.placeholder': 'Add your own safety item…',
+      'checklist.add.btn': 'Add',
+
+      'whatwhen.h': 'What to do when…',
+      'whatwhen.intro': 'Type a word such as “wandering”, “angry”, or “bath” to find advice.',
+      'whatwhen.search.placeholder': 'Search for a situation…',
+      'whatwhen.empty': 'No advice found for that word. Try another word.',
+
+      'q.h': 'Personal care plan',
+      'q.intro': 'Answer these 15 questions to get a suggested daily plan for the person you care for.',
+      'q.submit': 'Make my plan',
+      'q.reset': 'Start again',
+      'q.result.h': 'Your suggested plan',
+      'q.result.tip': 'This is a gentle suggestion, not medical advice. Adjust it to fit your day.',
+      'q.answer.all': 'Please answer all the questions first.',
+      'q.plan.morning': 'Morning',
+      'q.plan.afternoon': 'Afternoon',
+      'q.plan.evening': 'Evening',
+      'q.plan.tips': 'Gentle tips',
+
+      'test.h': 'Caregiver knowledge test',
+      'test.intro': 'A short, easy quiz to check your understanding. Just learning, no pressure.',
+      'test.submit': 'Check my answers',
+      'test.reset': 'Try again',
+      'test.answer.all': 'Please answer all the questions first.',
+      'test.correct': 'Correct!',
+      'test.incorrect': 'Not quite.',
+      'test.msg.high': 'Excellent — you know a lot about caring.',
+      'test.msg.mid': 'Good — a little review will help.',
+      'test.msg.low': 'Keep learning — read the Learn page again.'
     },
 
     zh: {
@@ -272,7 +337,7 @@
       'learn.behaviour.repeat.2': '溫和地轉換話題或安排活動',
 
       // ----- 照顧工具（靜態部分） -----
-      'care.intro': '實用的日常指南，助您照顧失智症患者——同時也要照顧好自己。',
+      'care.intro': '計劃、清單、提醒和指南，助您照顧失智症患者——同時也要照顧好自己。',
       'care.routines.h': '日常照顧流程',
       'care.routines.intro': '規律的作息能讓失智症患者感到安心和安全。',
       'care.routines.meal.h': '進餐時間',
@@ -327,7 +392,72 @@
       'resources.1.desc': '提供求助熱線、支援小組和照顧指南。',
       'resources.2.desc': '提供淺白易明的失智症指南。',
       'resources.3.desc': '由專業失智症護士提供支援。',
-      'resources.4.desc': '提供有關照顧和支援的政府資訊。'
+      'resources.4.desc': '提供有關照顧和支援的政府資訊。',
+
+      // ----- 照顧工具：互動部分 -----
+      'common.delete': '刪除',
+
+      'care.jump.h': '跳到工具：',
+      'care.jump.planner': '日程規劃',
+      'care.jump.meds': '藥物',
+      'care.jump.checklist': '安全檢查清單',
+      'care.jump.whatwhen': '遇到狀況怎麼辦…',
+      'care.jump.questionnaire': '個人照顧計劃',
+      'care.jump.test': '知識小測驗',
+      'care.jump.routines': '日常照顧流程',
+      'care.jump.selfcare': '照顧好自己',
+
+      'planner.h': '日常日程規劃',
+      'planner.intro': '為一天建立簡單的計劃，並在每個時段加入活動。',
+      'planner.morning': '早上',
+      'planner.afternoon': '下午',
+      'planner.evening': '晚上',
+      'planner.add.placeholder': '新增活動…',
+      'planner.add.btn': '新增',
+
+      'meds.h': '藥物提醒',
+      'meds.intro': '記下一份簡單的藥物清單和服藥時間。',
+      'meds.name': '藥物名稱',
+      'meds.name.placeholder': '例如：多奈派齊',
+      'meds.time': '服用時間',
+      'meds.time.placeholder': '例如：早上 8 點',
+      'meds.note': '備註（可選）',
+      'meds.note.placeholder': '例如：隨餐服用',
+      'meds.add.btn': '新增藥物',
+      'meds.empty': '尚未新增任何藥物。',
+
+      'checklist.h': '居家安全檢查清單',
+      'checklist.intro': '勾選您已完成的安全項目，並在下方新增自己的項目。',
+      'checklist.add.placeholder': '新增您自己的安全項目…',
+      'checklist.add.btn': '新增',
+
+      'whatwhen.h': '遇到狀況怎麼辦…',
+      'whatwhen.intro': '輸入「遊走」、「生氣」或「洗澡」等詞語，尋找建議。',
+      'whatwhen.search.placeholder': '搜尋情況…',
+      'whatwhen.empty': '找不到相關建議，請嘗試其他詞語。',
+
+      'q.h': '個人照顧計劃',
+      'q.intro': '回答這 15 條問題，為您照顧的人獲得一份建議的每日計劃。',
+      'q.submit': '生成我的計劃',
+      'q.reset': '重新開始',
+      'q.result.h': '您的建議計劃',
+      'q.result.tip': '這只是一個溫和的建議，並非醫療意見，請按需要調整。',
+      'q.answer.all': '請先回答所有問題。',
+      'q.plan.morning': '早上',
+      'q.plan.afternoon': '下午',
+      'q.plan.evening': '晚上',
+      'q.plan.tips': '溫馨提示',
+
+      'test.h': '照顧者知識小測驗',
+      'test.intro': '一個簡短易答的小測驗，檢查您的了解程度。不用緊張，只是學習。',
+      'test.submit': '檢查我的答案',
+      'test.reset': '再試一次',
+      'test.answer.all': '請先回答所有問題。',
+      'test.correct': '答對了！',
+      'test.incorrect': '不太對。',
+      'test.msg.high': '很好——您對照顧有很深的了解。',
+      'test.msg.mid': '不錯——稍作複習會有幫助。',
+      'test.msg.low': '繼續學習——再閱讀「認識失智症」頁面。'
     }
   };
 

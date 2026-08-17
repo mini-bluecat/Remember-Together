@@ -184,6 +184,86 @@ body.mode-phone .container { max-width: 460px; }
 .resource a:hover { text-decoration: underline; }
 .resource span { display: block; color: var(--text-soft); margin-top: 0.15rem; }
 
+/* ---------- Care tools: interactive components ---------- */
+.jump-h { font-weight: 700; margin: 0 0 0.5rem; }
+.jumpnav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+.jumpnav a {
+  text-decoration: none; font-weight: 700; font-size: 0.95rem;
+  padding: 0.4rem 0.95rem; border-radius: var(--radius-pill);
+  background: var(--primary-soft); color: var(--primary-dark);
+  border: 2px solid transparent;
+}
+.jumpnav a:hover { border-color: var(--primary); }
+
+.addrow { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
+.addrow .input { flex: 1 1 12rem; min-width: 0; }
+
+.empty { color: var(--text-soft); font-style: italic; }
+
+.rm {
+  font: inherit; cursor: pointer; border: none; background: transparent;
+  color: var(--danger); font-weight: 700; font-size: 0.9rem;
+  padding: 0.3rem 0.6rem; border-radius: var(--radius-sm); line-height: 1.2;
+}
+.rm:hover { background: #FBE9E7; }
+
+/* checklist */
+.checklist { list-style: none; padding: 0; margin: 0; }
+.check-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.check-item:last-child { border-bottom: none; }
+.check-item input[type="checkbox"] { width: 1.5rem; height: 1.5rem; accent-color: var(--primary); flex: none; }
+.check-item label { flex: 1; }
+.check-item.done label { text-decoration: line-through; color: var(--text-soft); }
+.check-item .rm { flex: none; }
+
+/* medications */
+.med-list { list-style: none; padding: 0; margin: 0 0 0.75rem; }
+.med-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.med-item:last-child { border-bottom: none; }
+.med-info { flex: 1; min-width: 0; }
+.med-name { font-weight: 800; }
+.med-meta { color: var(--text-soft); font-size: 0.9rem; }
+.med-time { font-weight: 700; color: var(--primary-dark); background: var(--primary-soft); padding: 0.15rem 0.65rem; border-radius: var(--radius-pill); white-space: nowrap; }
+
+/* what-to-do-when */
+.search-input { width: 100%; max-width: 34rem; }
+.ww-results { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.ww-card { border: 2px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1.1rem; background: var(--surface); }
+.ww-card h3 { margin: 0 0 0.35rem; color: var(--primary-dark); }
+.ww-card p { margin: 0; }
+
+/* planner */
+.planner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.planner-col { background: var(--surface-alt); border-radius: var(--radius); padding: 1rem; }
+.planner-col h3 { margin-top: 0; color: var(--primary-dark); }
+.planner-list { list-style: none; padding: 0; margin: 0 0 0.75rem; }
+.planner-list li { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; border-bottom: 1px dashed var(--border); }
+.planner-list li:last-child { border-bottom: none; }
+.planner-list li span { flex: 1; }
+
+/* questionnaire & test */
+.q { margin-bottom: 1.25rem; }
+.q p { font-weight: 700; margin: 0 0 0.5rem; }
+.options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.option {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border: 2px solid var(--border); border-radius: var(--radius-pill);
+  padding: 0.5rem 1rem; cursor: pointer; background: var(--surface); font-weight: 600;
+}
+.option:hover { border-color: var(--primary); }
+.option input { width: 1.2rem; height: 1.2rem; accent-color: var(--primary); margin: 0; }
+.option.is-correct { border-color: var(--success); background: #EAF4F0; }
+.option.is-wrong { border-color: var(--danger); background: #FBE9E7; }
+
+.q-msg { color: var(--danger); font-weight: 700; min-height: 1.5em; margin: 0.25rem 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0 1rem; }
+
+.result { background: var(--primary-soft); border: 2px solid var(--primary); border-radius: var(--radius); padding: 1.25rem; margin-top: 0.5rem; }
+.result h3 { margin-top: 0; }
+.result .score { font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); margin: 0 0 0.5rem; }
+.plan-block h4 { margin: 1rem 0 0.25rem; color: var(--primary-dark); }
+.plan-block ul { margin: 0.25rem 0 0.75rem; padding-left: 1.4rem; }
+
 .hero { padding: 2.5rem 0 1rem; }
 
 .hero .welcome {
