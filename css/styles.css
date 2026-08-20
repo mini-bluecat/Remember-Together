@@ -264,6 +264,54 @@ body.mode-phone .container { max-width: 460px; }
 .plan-block h4 { margin: 1rem 0 0.25rem; color: var(--primary-dark); }
 .plan-block ul { margin: 0.25rem 0 0.75rem; padding-left: 1.4rem; }
 
+/* ---------- Activities: daily check-in & food favourites ---------- */
+.checkin-date { color: var(--text-soft); font-weight: 700; margin-bottom: 0.75rem; }
+.q-label { font-weight: 700; margin: 1rem 0 0.5rem; }
+.bigopts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.bigopt {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font: inherit; cursor: pointer; font-weight: 700; font-size: 1.05rem;
+  border: 2px solid var(--border); border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text);
+  padding: 0.6rem 1.1rem;
+}
+.bigopt:hover { border-color: var(--primary); }
+.bigopt.is-selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+.bigopt .em { font-size: 1.4rem; line-height: 1; }
+
+.checkin-done { background: var(--primary-soft); border: 2px solid var(--primary); border-radius: var(--radius); padding: 0.75rem 1rem; font-weight: 700; color: var(--primary-dark); margin: 0.5rem 0; }
+.checkin-again { color: var(--text-soft); font-style: italic; }
+.history { list-style: none; padding: 0; margin: 0; }
+.history li { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+.history li:last-child { border-bottom: none; }
+.history .date { color: var(--text-soft); min-width: 6rem; }
+.history .em { font-size: 1.3rem; }
+
+.food-card { text-align: center; padding: 1.5rem 1rem; }
+.food-emoji { font-size: 4rem; line-height: 1; margin-bottom: 0.5rem; }
+.food-name { font-size: 1.8rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--primary-dark); }
+.progress { color: var(--text-soft); font-weight: 700; margin: 0 0 1rem; }
+.ratebtns { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 1rem; }
+.ratebtn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font: inherit; cursor: pointer; font-weight: 700; font-size: 1.05rem;
+  border: 2px solid var(--border); border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text);
+  padding: 0.7rem 1.3rem; min-height: 48px;
+}
+.ratebtn:hover { border-color: var(--primary); }
+.ratebtn--like { border-color: var(--success); color: var(--success); }
+.ratebtn--ok { border-color: var(--warning); color: var(--warning); }
+.ratebtn--no { border-color: var(--danger); color: var(--danger); }
+
+.food-group h4 { margin: 0.75rem 0 0.3rem; color: var(--primary-dark); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: var(--surface); border: 2px solid var(--border);
+  border-radius: var(--radius-pill); padding: 0.3rem 0.8rem; font-weight: 600;
+}
+
 .hero { padding: 2.5rem 0 1rem; }
 
 .hero .welcome {

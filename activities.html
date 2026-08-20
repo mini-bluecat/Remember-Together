@@ -16,7 +16,37 @@
 
   <main class="container page">
     <h1 data-i18n="nav.activities">Activities</h1>
-    <p data-i18n="comingsoon">This section is coming soon.</p>
+    <p class="intro" data-i18n="activities.intro">Simple activities to enjoy together, made gentle and easy.</p>
+
+    <!-- Daily check-in -->
+    <section class="topic" id="checkin">
+      <h2 data-i18n="checkin.h">Daily check-in</h2>
+      <p data-i18n="checkin.intro">A gentle check-in to see how today is going. Tap the answer that fits best.</p>
+      <p class="checkin-date" id="checkin-date"></p>
+      <div id="checkin-qs"></div>
+      <p class="q-msg" id="checkin-msg" role="status"></p>
+      <p class="checkin-done" id="checkin-done" data-i18n="checkin.done" hidden>Thank you for checking in!</p>
+      <p class="checkin-again" id="checkin-again" data-i18n="checkin.done.again" hidden>You have already checked in today. You can change your answers below.</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="checkin-submit" data-i18n="checkin.submit">Finish check-in</button>
+      </div>
+
+      <h3 data-i18n="checkin.history.h">Your recent check-ins</h3>
+      <ul class="history" id="checkin-history"></ul>
+    </section>
+
+    <!-- Food favourites quiz -->
+    <section class="topic" id="food">
+      <h2 data-i18n="food.h">Food favourites quiz</h2>
+      <p data-i18n="food.intro">Find out which foods they love, so you can plan meals they enjoy.</p>
+
+      <div class="actions" id="food-start-wrap">
+        <button class="btn btn-primary" type="button" id="food-start" data-i18n="food.start">Start</button>
+      </div>
+
+      <div id="food-card" hidden></div>
+      <div id="food-result"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -26,5 +56,7 @@
   <script src="js/storage.js"></script>
   <script src="js/translations.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/checkin.js"></script>
+  <script src="js/foodquiz.js"></script>
 </body>
 </html>

@@ -229,7 +229,34 @@
       'test.incorrect': 'Not quite.',
       'test.msg.high': 'Excellent — you know a lot about caring.',
       'test.msg.mid': 'Good — a little review will help.',
-      'test.msg.low': 'Keep learning — read the Learn page again.'
+      'test.msg.low': 'Keep learning — read the Learn page again.',
+
+      // ----- Activities page -----
+      'activities.intro': 'Simple activities to enjoy together, made gentle and easy.',
+
+      // Daily check-in
+      'checkin.h': 'Daily check-in',
+      'checkin.intro': 'A gentle check-in to see how today is going. Tap the answer that fits best.',
+      'checkin.submit': 'Finish check-in',
+      'checkin.answer.all': 'Please answer every question first.',
+      'checkin.done': 'Thank you for checking in!',
+      'checkin.done.again': 'You have already checked in today. You can change your answers below.',
+      'checkin.history.h': 'Your recent check-ins',
+      'checkin.history.empty': 'No check-ins yet.',
+
+      // Food favourites quiz
+      'food.h': 'Food favourites quiz',
+      'food.intro': 'Find out which foods they love, so you can plan meals they enjoy.',
+      'food.start': 'Start',
+      'food.like': 'Love it',
+      'food.ok': "It's okay",
+      'food.no': "Don't like",
+      'food.back': 'Back',
+      'food.result.tip': 'Use this list to plan meals and snacks they enjoy.',
+      'food.done.h': 'Foods they love',
+      'food.done.okay': 'Foods that are okay',
+      'food.done.no': "Foods they don't like",
+      'food.restart': 'Start again'
     },
 
     zh: {
@@ -457,7 +484,34 @@
       'test.incorrect': '不太對。',
       'test.msg.high': '很好——您對照顧有很深的了解。',
       'test.msg.mid': '不錯——稍作複習會有幫助。',
-      'test.msg.low': '繼續學習——再閱讀「認識失智症」頁面。'
+      'test.msg.low': '繼續學習——再閱讀「認識失智症」頁面。',
+
+      // ----- 活動 -----
+      'activities.intro': '一起享受的簡單活動，溫和而容易。',
+
+      // 每日簽到
+      'checkin.h': '每日簽到',
+      'checkin.intro': '一個溫柔的簽到，看看今天過得如何。點選最合適的答案。',
+      'checkin.submit': '完成簽到',
+      'checkin.answer.all': '請先回答所有問題。',
+      'checkin.done': '謝謝你完成簽到！',
+      'checkin.done.again': '你今天已經簽到了。你可以在下面更改答案。',
+      'checkin.history.h': '最近的簽到記錄',
+      'checkin.history.empty': '還沒有簽到記錄。',
+
+      // 喜歡的食物小測驗
+      'food.h': '喜歡的食物小測驗',
+      'food.intro': '找出他們喜歡的食物，讓你準備他們喜愛的餐點。',
+      'food.start': '開始',
+      'food.like': '很喜歡',
+      'food.ok': '還可以',
+      'food.no': '不喜歡',
+      'food.back': '上一題',
+      'food.result.tip': '利用這份清單來準備他們喜歡的餐點和小食。',
+      'food.done.h': '他們喜歡的食物',
+      'food.done.okay': '還好的食物',
+      'food.done.no': '他們不喜歡的食物',
+      'food.restart': '重新開始'
     }
   };
 
