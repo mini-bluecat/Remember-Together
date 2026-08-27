@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Poster · Remember Together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     POSTER — "Remember Together" (記憶與我)
+     Size: A4 portrait (210 × 297 mm). Print via the button below
+     or Ctrl/Cmd + P. Edit the marked sections to make your own.
+     ============================================================ */
+
+  :root {
+    --lav: #7B6EC4;
+    --lav-dark: #5E5398;
+    --lav-soft: #E9E4F6;
+    --peach: #F5B99B;
+    --peach-deep: #E08C6B;
+    --bg: #F6F4FB;
+    --ink: #393A4A;
+    --ink-soft: #67687A;
+    --line: #E8E4F3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', -apple-system, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    background: #ece9f5;
+    color: var(--ink);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* On-screen toolbar — hidden when printing */
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+    background: #fff; border-bottom: 2px solid var(--line);
+    padding: 0.6rem 1rem; font-family: 'Nunito', sans-serif;
+  }
+  .toolbar .title { font-weight: 800; color: var(--lav-dark); margin-right: auto; }
+  .toolbar button {
+    font: inherit; font-weight: 700; cursor: pointer;
+    border: 2px solid var(--lav); color: var(--lav-dark);
+    background: #fff; border-radius: 999px; padding: 0.4rem 1rem;
+  }
+  .toolbar button.primary { background: var(--lav); color: #fff; }
+  .toolbar button:hover { background: var(--lav-soft); }
+  .toolbar .hint { color: var(--ink-soft); font-size: 0.85rem; }
+
+  .stage { padding: 1rem 0 2rem; display: flex; justify-content: center; }
+
+  /* The poster itself */
+  .poster {
+    width: 210mm;
+    height: 297mm;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(57, 58, 74, 0.18);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, var(--lav) 0%, var(--lav-dark) 100%);
+    color: #fff;
+    padding: 16mm 16mm 14mm;
+    position: relative;
+    flex: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; right: -28mm; top: -28mm;
+    width: 84mm; height: 84mm; border-radius: 50%;
+    background: var(--peach); opacity: 0.28;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: 16mm; bottom: -32mm;
+    width: 64mm; height: 64mm; border-radius: 50%;
+    background: rgba(255,255,255,0.10);
+  }
+  .eyebrow {
+    font-weight: 800; letter-spacing: 0.2em; font-size: 8.5pt;
+    text-transform: uppercase; color: #F3EFFF; margin-bottom: 6mm;
+  }
+  .title {
+    font-size: 40pt; font-weight: 900; line-height: 0.98;
+    letter-spacing: -0.01em; margin-bottom: 4mm;
+  }
+  .title .zh {
+    display: block; font-size: 20pt; font-weight: 800; color: var(--peach);
+    margin-top: 3mm; letter-spacing: 0.06em;
+  }
+  .tagline {
+    font-size: 12.5pt; font-weight: 600; color: #F3EFFF;
+    max-width: 150mm; line-height: 1.35;
+  }
+  .chips { display: flex; gap: 3mm; flex-wrap: wrap; margin-top: 8mm; }
+  .chip {
+    font-size: 9.5pt; font-weight: 800; color: #fff;
+    border: 2px solid rgba(255,255,255,0.55); border-radius: 999px;
+    padding: 2mm 5mm;
+  }
+
+  /* ---------- Body (about + features + why) ---------- */
+  .body { padding: 12mm 16mm 0; flex: 1; display: flex; flex-direction: column; }
+
+  .about { font-size: 11pt; color: var(--ink-soft); max-width: 178mm; line-height: 1.5; margin-bottom: 9mm; }
+  .about strong { color: var(--lav-dark); }
+
+  .section-label {
+    font-size: 8.5pt; font-weight: 800; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--peach-deep); margin-bottom: 3.5mm;
+  }
+
+  .features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 9mm;
+  }
+  .feature {
+    background: #fff; border: 2px solid var(--line); border-radius: 4mm;
+    padding: 6mm 6mm; box-shadow: 0 2px 8px rgba(57,58,74,0.06);
+  }
+  .feature.wide { grid-column: 1 / -1; }
+  .feature .icon { font-size: 16pt; margin-bottom: 2mm; }
+  .feature h3 { font-size: 12.5pt; font-weight: 800; color: var(--lav-dark); margin-bottom: 1.5mm; }
+  .feature p { font-size: 10pt; color: var(--ink-soft); line-height: 1.4; }
+
+  .why { display: flex; gap: 4mm; flex-wrap: wrap; margin-top: auto; }
+  .why-item {
+    flex: 1 1 0; min-width: 52mm; background: var(--lav-soft);
+    border-radius: 4mm; padding: 5mm 5mm;
+  }
+  .why-item .icon { font-size: 14pt; }
+  .why-item h4 { font-size: 11pt; font-weight: 800; color: var(--lav-dark); margin: 1mm 0 1mm; }
+  .why-item p { font-size: 9.5pt; color: var(--ink-soft); line-height: 1.35; }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    background: var(--peach);
+    margin-top: 9mm;
+    padding: 8mm 16mm;
+    display: flex; align-items: center; justify-content: space-between; gap: 8mm;
+    flex: none;
+  }
+  .footer .tag { font-size: 12pt; font-weight: 800; color: var(--ink); }
+  .footer .credit { font-size: 9.5pt; font-weight: 700; color: var(--ink); text-align: right; }
+  .footer .credit span { display: block; font-weight: 600; color: var(--peach-deep); }
+
+  /* ---------- Print ---------- */
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .stage { display: block !important; padding: 0 !important; height: auto !important; }
+    .poster { box-shadow: none !important; width: 210mm; height: 297mm; transform: none !important; transform-origin: center; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span class="title">Poster preview — A4 portrait</span>
+    <span class="hint">Fit-to-width preview · print for the real A4 size</span>
+    <button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="stage">
+    <div class="poster" id="poster">
+
+      <!-- HERO -->
+      <header class="hero">
+        <p class="eyebrow">A bilingual website for families living with dementia</p>
+        <h1 class="title">Remember Together<span class="zh">記憶與我</span></h1>
+        <p class="tagline">Gentle tools to share memories, stay calm, and care for each other — made simple and easy to read.</p>
+        <div class="chips">
+          <span class="chip">English</span>
+          <span class="chip">繁體中文</span>
+          <span class="chip">Free &amp; offline</span>
+          <span class="chip">Computer · Tablet · Phone</span>
+        </div>
+      </header>
+
+      <!-- BODY -->
+      <div class="body">
+        <p class="about">
+          <strong>Remember Together</strong> is a free website that helps caregivers and people
+          living with dementia — with clear information, daily routines, memory games, and gentle
+          activities. Everything is designed to be calm, warm, and easy to use.
+        </p>
+
+        <p class="section-label">What it includes</p>
+        <div class="features">
+          <div class="feature">
+            <div class="icon">📖</div>
+            <h3>Learn</h3>
+            <p>Simple, clear information about dementia, its stages, and how to communicate with kindness.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">🧰</div>
+            <h3>Caregiver tools</h3>
+            <p>Daily plans, medication reminders, safety checklists, and care guides.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">📸</div>
+            <h3>Memory &amp; photos</h3>
+            <p>A today board, photo memory cards, and a reminiscence gallery to share happy memories.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">🎯</div>
+            <h3>Activities</h3>
+            <p>Daily check-in, food quiz, writing practice, memory games, and music to enjoy together.</p>
+          </div>
+          <div class="feature wide">
+            <div class="icon">🆘</div>
+            <h3>Emergency</h3>
+            <p>A calm place with who to call and what to have ready — for the moments that matter most.</p>
+          </div>
+        </div>
+
+        <div class="why">
+          <div class="why-item">
+            <div class="icon">🌏</div>
+            <h4>Two languages</h4>
+            <p>Switch between English and 繁體中文 with one tap.</p>
+          </div>
+          <div class="why-item">
+            <div class="icon">👁️</div>
+            <h4>Easy to read</h4>
+            <p>Large text and a simple, calm layout for tired eyes.</p>
+          </div>
+          <div class="why-item">
+            <div class="icon">📱</div>
+            <h4>Works anywhere</h4>
+            <p>Computer, tablet, or phone — and it works without the internet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p class="tag">Made with care, for families living with dementia.</p>
+        <!-- EDIT THIS: your name, school and year -->
+        <p class="credit">Your Name · Your School · 2026<span>remember-together</span></p>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    // Fit the A4 poster to the screen width so it's easy to review.
+    // Add ?plain to the URL to show the poster only (used for clean screenshots).
+    (function () {
+      var poster = document.getElementById('poster');
+      var stage = document.querySelector('.stage');
+      var W = 794; // A4 width at 96dpi in px
+      var isPlain = /[?&]plain/.test(location.search);
+      function fit() {
+        if (isPlain) { poster.style.transform = 'none'; stage.style.height = 'auto'; return; }
+        var s = Math.min(1, (window.innerWidth - 32) / W);
+        poster.style.transform = 'scale(' + s + ')';
+        poster.style.transformOrigin = 'top center';
+        stage.style.height = (1123 * s + 40) + 'px';
+      }
+      if (isPlain) {
+        var tb = document.querySelector('.toolbar');
+        if (tb) tb.style.display = 'none';
+        stage.style.padding = '0';
+      }
+      window.addEventListener('resize', fit);
+      fit();
+    })();
+  </script>
+</body>
+</html>
