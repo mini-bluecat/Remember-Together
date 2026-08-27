@@ -85,14 +85,18 @@
 
       q.o.forEach(function (o, oi) {
         var lab = global.document.createElement('label');
-        lab.className = 'option';
+        lab.className = 'option' + (chosen[qi] !== undefined && String(chosen[qi]) === String(oi) ? ' is-selected' : '');
 
         var radio = global.document.createElement('input');
         radio.type = 'radio';
         radio.name = 'tq-' + qi;
         radio.value = String(oi);
         if (chosen[qi] !== undefined && String(chosen[qi]) === String(oi)) radio.checked = true;
-        radio.addEventListener('change', function () { chosen[qi] = oi; });
+        radio.addEventListener('change', function () {
+          chosen[qi] = oi;
+          opts.querySelectorAll('.option').forEach(function (l) { l.classList.remove('is-selected'); });
+          lab.classList.add('is-selected');
+        });
 
         var span = global.document.createElement('span');
         span.textContent = L(o);

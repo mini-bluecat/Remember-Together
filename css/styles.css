@@ -1,37 +1,37 @@
 /* ==========================================================================
    Remember Together (記憶與我) — Design System
-   Soft & cheerful · Lavender & Peach
+   Soft & cheerful · Navy, Coral & Teal
    Sections: Tokens → Base → Layout → Components → Utilities
    ========================================================================== */
 
 /* ---------- Tokens ---------- */
 :root {
   /* Color — core */
-  --bg: #F6F4FB;            /* page background, lavender-tinted off-white */
+  --bg: #F5F7FA;            /* page background, soft slate */
   --surface: #FFFFFF;       /* cards, header, panels */
-  --surface-alt: #EFEBF7;   /* alternate surface (hover fills, subtle sections) */
+  --surface-alt: #EDF1F6;   /* alternate surface (hover fills, subtle sections) */
 
   /* Color — text */
-  --text: #393A4A;          /* primary text, deep slate-indigo */
-  --text-soft: #67687A;     /* secondary / muted text */
+  --text: #1F2933;          /* primary text, deep slate */
+  --text-soft: #5C6773;     /* secondary / muted text */
 
   /* Color — brand */
-  --primary: #7B6EC4;       /* lavender — buttons, links, active nav */
-  --primary-dark: #5E5398;  /* hover/active, headings, brand */
-  --primary-soft: #E9E4F6;  /* selected / focus tint backgrounds */
-  --accent: #F5B99B;        /* peach — highlights, highlight cards */
-  --accent-deep: #E08C6B;   /* accent borders / emphasis on peach */
-  --secondary: #BAB4E0;     /* periwinkle — secondary decorative */
+  --primary: #1F3A6E;       /* navy — buttons, links, active nav */
+  --primary-dark: #162A50;  /* hover/active, headings, brand */
+  --primary-soft: #E6ECF6;  /* selected / focus tint backgrounds */
+  --accent: #FF6B6B;        /* coral — highlights, highlight cards */
+  --accent-deep: #E5484D;   /* accent borders / emphasis on coral */
+  --secondary: #5BC0BE;     /* teal — secondary decorative */
 
   /* Color — semantic */
-  --success: #3F8E78;       /* teal — safe / positive / completed */
-  --warning: #D89A3D;       /* amber — caution */
+  --success: #0E9488;       /* teal — safe / positive / completed */
+  --warning: #E0A13C;       /* amber — caution */
   --danger: #C0392B;        /* red — emergency / errors */
-  --info: #5B8DC4;          /* blue — informational */
+  --info: #0E7490;          /* teal-blue — informational */
 
   /* Color — structure */
-  --border: #E8E4F3;
-  --focus: #5B8DC4;
+  --border: #DEE4EC;
+  --focus: #0E7490;
 
   /* Typography */
   --font-sans: 'Nunito', -apple-system, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
@@ -61,9 +61,9 @@
   --radius-pill: 999px;
 
   /* Shadow */
-  --shadow-sm: 0 1px 3px rgba(57, 58, 74, 0.06);
-  --shadow: 0 2px 8px rgba(57, 58, 74, 0.08);
-  --shadow-lg: 0 6px 20px rgba(57, 58, 74, 0.12);
+  --shadow-sm: 0 1px 3px rgba(31, 41, 51, 0.06);
+  --shadow: 0 2px 8px rgba(31, 41, 51, 0.08);
+  --shadow-lg: 0 6px 20px rgba(31, 41, 51, 0.12);
 }
 
 /* ---------- Base ---------- */
@@ -252,6 +252,7 @@ body.mode-phone .container { max-width: 460px; }
 }
 .option:hover { border-color: var(--primary); }
 .option input { width: 1.2rem; height: 1.2rem; accent-color: var(--primary); margin: 0; }
+.option.is-selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
 .option.is-correct { border-color: var(--success); background: #EAF4F0; }
 .option.is-wrong { border-color: var(--danger); background: #FBE9E7; }
 
@@ -302,9 +303,18 @@ body.mode-phone .container { max-width: 460px; }
 .ratebtn:hover { border-color: var(--primary); }
 .ratebtn--like { border-color: var(--success); color: var(--success); }
 .ratebtn--ok { border-color: var(--warning); color: var(--warning); }
-.ratebtn--no { border-color: var(--danger); color: var(--danger); }
+.ratebtn--no { border-color: var(--border); color: var(--text); }
+.ratebtn--idk { border-color: var(--info); color: var(--info); }
 
 .food-group h4 { margin: 0.75rem 0 0.3rem; color: var(--primary-dark); }
+.recipe-list { display: grid; gap: 0.6rem; margin: 0.5rem 0 0.75rem; }
+.recipe { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1rem; }
+.recipe-name { font-weight: 800; color: var(--primary-dark); }
+.recipe-hint { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 0.4rem; }
+.recipe-time { color: var(--primary); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; }
+.recipe-howto { margin-top: 0.4rem; }
+.recipe-steps { margin: 0.5rem 0 0; padding-left: 1.3rem; color: var(--text); }
+.recipe-step { margin: 0.25rem 0; font-size: 1rem; line-height: 1.4; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .chip {
   display: inline-flex; align-items: center; gap: 0.35rem;
@@ -353,32 +363,28 @@ body.mode-phone .container { max-width: 460px; }
 .disclaimer-title { font-weight: 800; margin: 0 0 0.25rem; color: var(--text); }
 .disclaimer { margin: 0 0 1.25rem; font-size: 0.95rem; max-width: 46rem; }
 
-/* Device selector (lives in the footer) */
-.device-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-bottom: 0.9rem;
-}
+/* Device selector (in the header controls row) */
+.device-label { font-weight: 700; color: var(--text-soft); font-size: 0.9rem; margin-left: 0.25rem; }
 
-.device-bar span { font-weight: 700; color: var(--text-soft); font-size: 0.9rem; }
-
-.device-bar button {
-  background: var(--bg);
-  border: 2px solid var(--border);
-  color: var(--text);
-  padding: 0.5rem 1.1rem;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
+.device-btn {
   font: inherit;
   font-size: 1rem;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1.1rem;
   font-weight: 700;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--text);
 }
 
-.device-bar button:hover { border-color: var(--primary); }
+.device-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
 
-.device-bar button.is-active {
+.device-btn.is-active {
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
@@ -514,4 +520,124 @@ textarea:focus-visible {
   .controls { margin-left: 0; }
   .site-nav { gap: 0.5rem 1rem; }
   .site-nav a { font-size: 1rem; }
+}
+
+/* ---------- Memory: today board ---------- */
+.today-board { text-align: center; padding: 0.5rem 0 1rem; }
+.today-clock { font-size: 3.4rem; font-weight: 800; color: var(--primary-dark); margin: 0 0 0.25rem; line-height: 1.1; letter-spacing: 0.02em; }
+.today-clock .ampm { font-size: 1.4rem; font-weight: 700; color: var(--text-soft); margin-left: 0.25rem; }
+.today-date { font-size: 1.3rem; font-weight: 700; color: var(--text-soft); margin: 0; }
+.weather-hint { font-weight: 700; margin: 0.5rem 0 0.5rem; }
+.weather-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.weather-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font: inherit; cursor: pointer; font-weight: 700; font-size: 1.05rem;
+  border: 2px solid var(--border); border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text);
+  padding: 0.6rem 1.1rem;
+}
+.weather-btn:hover { border-color: var(--primary); }
+.weather-btn.is-selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+.weather-btn .em { font-size: 1.4rem; line-height: 1; }
+
+/* ---------- Memory: photo cards & gallery ---------- */
+.file-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem; }
+.file-label input[type="file"] { font: inherit; font-size: 0.9rem; max-width: 100%; }
+
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0 0.5rem; }
+.photo-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.photo-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.photo-body { padding: 0.75rem 0.9rem; }
+.photo-name { font-weight: 800; font-size: 1.05rem; color: var(--primary-dark); }
+.photo-rel { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 0.4rem; }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0 0.5rem; }
+.gallery-item { position: relative; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.gallery-item img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.gallery-caption { padding: 0.6rem 0.9rem; font-weight: 700; color: var(--text); }
+.gallery-item .rm { position: absolute; top: 0.4rem; right: 0.4rem; background: var(--surface); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
+
+.privacy { color: var(--text-soft); font-size: 0.9rem; margin-top: 0.5rem; }
+
+/* ---------- Activities: mood, writing, games, music ---------- */
+.praise { background: var(--primary-soft); border: 2px solid var(--primary); border-radius: var(--radius); padding: 0.75rem 1rem; font-weight: 700; color: var(--primary-dark); margin: 0.5rem 0; }
+
+.writing-sentence {
+  background: var(--primary-soft);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0 0 1rem;
+}
+.writing-input { width: 100%; max-width: 34rem; margin-bottom: 0.5rem; }
+.writing-fields { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.match-status { font-weight: 700; color: var(--text-soft); margin: 0 0 0.5rem; }
+.match-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1rem; }
+body.mode-computer .match-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; max-width: 640px; }
+body.mode-computer .match-card { width: 100%; height: auto; aspect-ratio: 1; font-size: 2.4rem; }
+.match-card {
+  width: 92px; height: 92px;
+  font-size: 2.4rem; line-height: 1;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.match-card .match-face { display: none; }
+.match-card .match-back { font-weight: 800; color: var(--primary-dark); }
+.match-card.is-flipped .match-back { display: none; }
+.match-card.is-flipped .match-face { display: inline; }
+.match-card.is-matched { border-color: var(--success); background: #EAF4F0; pointer-events: none; }
+.match-card.is-matched .match-back { display: none; }
+.match-card.is-matched .match-face { display: inline; }
+.match-card:hover { border-color: var(--primary); }
+
+.word-h { margin-top: 1.5rem; }
+.word-emoji { font-size: 4rem; line-height: 1; margin-bottom: 0.75rem; }
+.game-msg { color: var(--text-soft); font-weight: 700; min-height: 1.5em; margin: 0.5rem 0 0; }
+.game-msg.is-good { color: var(--success); }
+
+.music-group { margin-bottom: 1.25rem; }
+.music-group h3 { color: var(--primary-dark); }
+.music-hint { color: var(--text-soft); font-size: 0.95rem; }
+.song-list { list-style: none; padding: 0; margin: 0; }
+.song { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.song:last-child { border-bottom: none; }
+.song-title { font-weight: 700; color: var(--primary-dark); }
+.song-note { color: var(--text-soft); font-size: 0.9rem; }
+
+/* ---------- Food quiz: meal plan & watch link ---------- */
+.meal-plan { margin: 0.5rem 0 1rem; }
+.meal-plan h3 { margin-bottom: 0.5rem; }
+.meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+.meal-slot { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; }
+.meal-slot-h { margin: 0 0 0.35rem; color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.meal-slot-name { font-weight: 800; color: var(--primary-dark); margin-bottom: 0.15rem; }
+.meal-slot-meta { color: var(--text-soft); font-size: 0.9rem; }
+.meal-slot .chips { margin-top: 0.5rem; }
+
+.watch-link {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  margin-top: 0.4rem;
+  font-weight: 700; font-size: 0.9rem;
+  color: var(--info); text-decoration: none;
+  border: 2px solid var(--info); border-radius: var(--radius-pill);
+  padding: 0.35rem 0.85rem; background: var(--surface);
+}
+.watch-link:hover { background: var(--info); color: #fff; }
+
+/* ---------- Print (meal plan summary) ---------- */
+@media print {
+  .site-header, .site-footer, .jumpnav, .actions, .watch-link,
+  .recipe-howto, .food-card, .ratebtns, .btn { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .result { border: none; background: #fff; padding: 0; }
+  .recipe-steps[hidden] { display: block !important; }
+  .meal-slot, .recipe { border-color: #ccc; }
 }

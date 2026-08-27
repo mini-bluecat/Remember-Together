@@ -41,5 +41,37 @@
     }
   }
 
-  global.RTStorage = { available: ok, get: get, set: set };
+  // Compress an image File to a small JPEG data URL so it can be saved in
+  // localStorage without hitting the ~5MB limit. Calls callback(dataUrl) on
+  // success, or callback(null) if the file is not an image or reading fails.
+  function compressImage(file, maxDim, callback) {
+    if (!file || !file.type || file.type.indexOf('image/') !== 0) {
+      callback(null);
+      return;
+    }
+    var reader = new global.FileReader();
+    reader.onload = function (e) {
+      var img = new global.Image();
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          var w = Math.max(1, Math.round(img.width * scale));
+          var h = Math.max(1, Math.round(img.height * scale));
+          var canvas = global.document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.7));
+        } catch (err) {
+          callback(null);
+        }
+      };
+      img.onerror = function () { callback(null); };
+      img.src = e.target.result;
+    };
+    reader.onerror = function () { callback(null); };
+    reader.readAsDataURL(file);
+  }
+
+  global.RTStorage = { available: ok, get: get, set: set, compressImage: compressImage };
 })(window);

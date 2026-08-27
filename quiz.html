@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz & Tests · Remember Together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container" data-header></div>
+  </header>
+
+  <main class="container page">
+    <h1 data-i18n="nav.quiz">Quiz & Tests</h1>
+    <p class="intro" data-i18n="quiz.intro">Quizzes, a care plan and a knowledge test — gentle ways to learn.</p>
+
+    <p class="jump-h" data-i18n="quiz.jump.h">Jump to a quiz:</p>
+    <nav class="jumpnav" aria-label="Quizzes on this page">
+      <a href="#food" data-i18n="food.h">Food favourites quiz</a>
+      <a href="#questionnaire" data-i18n="q.h">Personal care plan</a>
+      <a href="#test" data-i18n="test.h">Caregiver knowledge test</a>
+    </nav>
+
+    <!-- Food favourites quiz -->
+    <section class="topic" id="food">
+      <h2 data-i18n="food.h">Food favourites quiz</h2>
+      <p data-i18n="food.intro">Find out which foods they love, so you can plan meals they enjoy.</p>
+
+      <div class="actions" id="food-start-wrap">
+        <button class="btn btn-primary" type="button" id="food-start" data-i18n="food.start">Start</button>
+      </div>
+
+      <div id="food-card" hidden></div>
+      <div id="food-result"></div>
+    </section>
+
+    <!-- Personal care plan (questionnaire) -->
+    <section class="topic" id="questionnaire">
+      <h2 data-i18n="q.h">Personal care plan</h2>
+      <p data-i18n="q.intro">Answer these 15 questions to get a suggested daily plan for the person you care for.</p>
+      <div id="q-list"></div>
+      <p class="q-msg" id="q-msg" role="status"></p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="q-submit" data-i18n="q.submit">Make my plan</button>
+        <button class="btn btn-ghost" type="button" id="q-reset" data-i18n="q.reset">Start again</button>
+      </div>
+      <div id="q-result"></div>
+    </section>
+
+    <!-- Knowledge test -->
+    <section class="topic" id="test">
+      <h2 data-i18n="test.h">Caregiver knowledge test</h2>
+      <p data-i18n="test.intro">A short, easy quiz to check your understanding. Just learning, no pressure.</p>
+      <div id="test-list"></div>
+      <p class="q-msg" id="test-msg" role="status"></p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="test-submit" data-i18n="test.submit">Check my answers</button>
+        <button class="btn btn-ghost" type="button" id="test-reset" data-i18n="test.reset">Try again</button>
+      </div>
+      <div id="test-result"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-footer></div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/foodquiz.js"></script>
+  <script src="js/questionnaire.js"></script>
+  <script src="js/knowledge.js"></script>
+</body>
+</html>

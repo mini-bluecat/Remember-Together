@@ -78,6 +78,7 @@
       navLink('index.html', 'nav.home', 'Home') +
       navLink('learn.html', 'nav.learn', 'Learn') +
       navLink('care.html', 'nav.care', 'Care tools') +
+      navLink('quiz.html', 'nav.quiz', 'Quiz & Tests') +
       navLink('memory.html', 'nav.memory', 'Memory') +
       navLink('activities.html', 'nav.activities', 'Activities') +
       navLink('emergency.html', 'nav.emergency', 'Emergency') +
@@ -85,13 +86,11 @@
       '  <div class="controls">' +
       '    <button class="btn btn-ghost" type="button" data-large-toggle data-i18n="toggle.largeText.off">Larger text: Off</button>' +
       '    <button class="btn btn-ghost" type="button" data-lang-toggle>中文</button>' +
+      '    <span class="device-label" data-i18n="device.label">Screen:</span>' +
+      '    <button class="device-btn" type="button" data-device="computer" data-i18n="device.computer">Computer</button>' +
+      '    <button class="device-btn" type="button" data-device="tablet" data-i18n="device.tablet">Tablet</button>' +
+      '    <button class="device-btn" type="button" data-device="phone" data-i18n="device.phone">Phone</button>' +
       '  </div>' +
-      '</div>' +
-      '<div class="device-bar" role="group" aria-label="Screen size">' +
-      '  <span data-i18n="device.label">Screen:</span>' +
-      '  <button type="button" data-device="computer" data-i18n="device.computer">Computer</button>' +
-      '  <button type="button" data-device="tablet" data-i18n="device.tablet">Tablet</button>' +
-      '  <button type="button" data-device="phone" data-i18n="device.phone">Phone</button>' +
       '</div>';
   }
 

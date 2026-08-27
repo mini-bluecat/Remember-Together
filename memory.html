@@ -16,7 +16,73 @@
 
   <main class="container page">
     <h1 data-i18n="nav.memory">Memory</h1>
-    <p data-i18n="comingsoon">This section is coming soon.</p>
+    <p class="intro" data-i18n="memory.intro">Gentle ways to share memories together — a today board, how you feel today, photo cards, and a reminiscence gallery.</p>
+
+    <p class="jump-h" data-i18n="memory.jump.h">Jump to a section:</p>
+    <nav class="jumpnav" aria-label="Sections on this page">
+      <a href="#today" data-i18n="today.h">Today board</a>
+      <a href="#mood" data-i18n="mood.h">How do you feel today?</a>
+      <a href="#photos" data-i18n="photos.h">Photo memory cards</a>
+      <a href="#gallery" data-i18n="gallery.h">Reminiscence gallery</a>
+    </nav>
+
+    <!-- Today board -->
+    <section class="topic" id="today">
+      <h2 data-i18n="today.h">Today board</h2>
+      <p data-i18n="today.intro">See today at a glance — the time, date, and weather.</p>
+      <div class="today-board">
+        <p class="today-clock" id="today-clock">--:--</p>
+        <p class="today-date" id="today-date"></p>
+      </div>
+      <p class="weather-hint" data-i18n="today.weather.hint">Tap the weather outside:</p>
+      <div class="weather-row" id="weather-row"></div>
+    </section>
+
+    <!-- How do you feel today? -->
+    <section class="topic" id="mood">
+      <h2 data-i18n="mood.h">How do you feel today?</h2>
+      <p data-i18n="mood.intro">Tap the face that best matches how you feel right now.</p>
+      <div class="bigopts" id="mood-opts"></div>
+      <p class="praise" id="mood-done" data-i18n="mood.done" hidden>Thank you for sharing how you feel.</p>
+      <p class="checkin-again" id="mood-again" data-i18n="mood.again" hidden>You can change how you feel below.</p>
+      <h3 data-i18n="mood.history.h">How you have felt lately</h3>
+      <ul class="history" id="mood-history"></ul>
+    </section>
+
+    <!-- Photo memory cards -->
+    <section class="topic" id="photos">
+      <h2 data-i18n="photos.h">Photo memory cards</h2>
+      <p data-i18n="photos.intro">Add photos of family and friends with their names, to help them remember the people they love.</p>
+      <div class="addrow">
+        <label class="file-label">
+          <span data-i18n="photos.photo">Photo</span>
+          <input type="file" id="photo-file" accept="image/*" />
+        </label>
+        <input class="input" id="photo-name" data-i18n-placeholder="photos.name.placeholder" type="text" />
+        <input class="input" id="photo-rel" data-i18n-placeholder="photos.relationship.placeholder" type="text" />
+        <button class="btn btn-primary" type="button" id="photo-add" data-i18n="photos.add">Add card</button>
+      </div>
+      <div class="photo-grid" id="photo-grid"></div>
+      <p class="empty" id="photo-empty" data-i18n="photos.empty">No photo cards yet.</p>
+      <p class="privacy" data-i18n="photos.hint">Photos stay on this device only.</p>
+    </section>
+
+    <!-- Reminiscence gallery -->
+    <section class="topic" id="gallery">
+      <h2 data-i18n="gallery.h">Reminiscence gallery</h2>
+      <p data-i18n="gallery.intro">Add photos of favourite places, events, and memories, with a short note for each.</p>
+      <div class="addrow">
+        <label class="file-label">
+          <span data-i18n="gallery.photo">Photo</span>
+          <input type="file" id="gallery-file" accept="image/*" />
+        </label>
+        <input class="input" id="gallery-caption-input" data-i18n-placeholder="gallery.caption.placeholder" type="text" />
+        <button class="btn btn-primary" type="button" id="gallery-add" data-i18n="gallery.add">Add photo</button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <p class="empty" id="gallery-empty" data-i18n="gallery.empty">No photos yet.</p>
+      <p class="privacy" data-i18n="gallery.hint">Photos stay on this device only.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -26,5 +92,9 @@
   <script src="js/storage.js"></script>
   <script src="js/translations.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/today.js"></script>
+  <script src="js/mood.js"></script>
+  <script src="js/photocards.js"></script>
+  <script src="js/gallery.js"></script>
 </body>
 </html>

@@ -18,6 +18,14 @@
     <h1 data-i18n="nav.activities">Activities</h1>
     <p class="intro" data-i18n="activities.intro">Simple activities to enjoy together, made gentle and easy.</p>
 
+    <p class="jump-h" data-i18n="activities.jump.h">Jump to an activity:</p>
+    <nav class="jumpnav" aria-label="Activities on this page">
+      <a href="#checkin" data-i18n="checkin.h">Daily check-in</a>
+      <a href="#writing" data-i18n="writing.h">Writing practice</a>
+      <a href="#games" data-i18n="games.h">Simple games</a>
+      <a href="#music" data-i18n="music.h">Music &amp; memory</a>
+    </nav>
+
     <!-- Daily check-in -->
     <section class="topic" id="checkin">
       <h2 data-i18n="checkin.h">Daily check-in</h2>
@@ -25,27 +33,65 @@
       <p class="checkin-date" id="checkin-date"></p>
       <div id="checkin-qs"></div>
       <p class="q-msg" id="checkin-msg" role="status"></p>
-      <p class="checkin-done" id="checkin-done" data-i18n="checkin.done" hidden>Thank you for checking in!</p>
-      <p class="checkin-again" id="checkin-again" data-i18n="checkin.done.again" hidden>You have already checked in today. You can change your answers below.</p>
       <div class="actions">
         <button class="btn btn-primary" type="button" id="checkin-submit" data-i18n="checkin.submit">Finish check-in</button>
       </div>
-
+      <p class="checkin-done" id="checkin-done" data-i18n="checkin.done" hidden>Thank you for checking in!</p>
+      <p class="checkin-again" id="checkin-again" data-i18n="checkin.done.again" hidden>You have already checked in today. You can change your answers below.</p>
       <h3 data-i18n="checkin.history.h">Your recent check-ins</h3>
       <ul class="history" id="checkin-history"></ul>
     </section>
 
-    <!-- Food favourites quiz -->
-    <section class="topic" id="food">
-      <h2 data-i18n="food.h">Food favourites quiz</h2>
-      <p data-i18n="food.intro">Find out which foods they love, so you can plan meals they enjoy.</p>
-
-      <div class="actions" id="food-start-wrap">
-        <button class="btn btn-primary" type="button" id="food-start" data-i18n="food.start">Start</button>
+    <!-- Writing practice -->
+    <section class="topic" id="writing">
+      <h2 data-i18n="writing.h">Writing practice</h2>
+      <p data-i18n="writing.intro">Gentle writing to keep the mind active. Copy the sentence, then write your name and the date.</p>
+      <h3 data-i18n="writing.sentence.h">Copy this sentence</h3>
+      <p class="writing-sentence" id="writing-sentence"></p>
+      <textarea class="textarea writing-input" id="writing-sentence-input" data-i18n-placeholder="writing.copy.placeholder" rows="2"></textarea>
+      <div class="writing-fields">
+        <div class="field">
+          <label for="writing-name" data-i18n="writing.name">Write your name</label>
+          <input class="input" id="writing-name" data-i18n-placeholder="writing.name.placeholder" type="text" />
+        </div>
+        <div class="field">
+          <label for="writing-date" data-i18n="writing.date">Write today's date</label>
+          <input class="input" id="writing-date" data-i18n-placeholder="writing.date.placeholder" type="text" />
+        </div>
       </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="writing-done-btn" data-i18n="writing.finish">I'm done</button>
+        <button class="btn btn-ghost" type="button" id="writing-next" data-i18n="writing.next">Next sentence</button>
+        <button class="btn btn-ghost" type="button" id="writing-clear" data-i18n="writing.clear">Clear</button>
+      </div>
+      <p class="praise" id="writing-done" data-i18n="writing.done" hidden>Well done! Writing keeps the mind strong.</p>
+    </section>
 
-      <div id="food-card" hidden></div>
-      <div id="food-result"></div>
+    <!-- Simple games -->
+    <section class="topic" id="games">
+      <h2 data-i18n="games.h">Simple games</h2>
+      <p data-i18n="games.intro">Gentle games with no pressure. Just enjoy.</p>
+
+      <h3 data-i18n="games.match.h">Memory match</h3>
+      <p data-i18n="games.match.intro">Turn over two cards to find matching pairs.</p>
+      <div class="actions">
+        <button class="btn btn-soft" type="button" id="match-new" data-i18n="games.match.new">New game</button>
+      </div>
+      <p class="match-status"><span data-i18n="games.match.moves">Moves</span>: <span id="match-moves">0</span></p>
+      <div class="match-grid" id="match-grid"></div>
+      <p class="praise" id="match-done" data-i18n="games.match.done" hidden>You found all the pairs! Well done!</p>
+
+      <h3 class="word-h" data-i18n="games.word.h">What is this?</h3>
+      <p data-i18n="games.word.intro">Look at the picture and choose the right word.</p>
+      <div id="word-card"></div>
+      <p class="game-msg" id="word-msg" role="status"></p>
+    </section>
+
+    <!-- Music & memory -->
+    <section class="topic" id="music">
+      <h2 data-i18n="music.h">Music & memory</h2>
+      <p data-i18n="music.intro">Familiar songs can comfort and bring back happy memories. Sing along together.</p>
+      <div id="music-list"></div>
     </section>
   </main>
 
@@ -57,6 +103,8 @@
   <script src="js/translations.js"></script>
   <script src="js/app.js"></script>
   <script src="js/checkin.js"></script>
-  <script src="js/foodquiz.js"></script>
+  <script src="js/writing.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/music.js"></script>
 </body>
 </html>

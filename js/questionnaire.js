@@ -82,7 +82,7 @@
       choices.forEach(function (c, i) {
         var val = q.type === 'yesno' ? (i === 0 ? 'yes' : 'no') : i;
         var lab = global.document.createElement('label');
-        lab.className = 'option';
+        lab.className = 'option' + (answers[q.id] !== undefined && String(answers[q.id]) === String(val) ? ' is-selected' : '');
 
         var radio = global.document.createElement('input');
         radio.type = 'radio';
@@ -92,6 +92,8 @@
         radio.addEventListener('change', function () {
           answers[q.id] = val;
           RTStorage.set(QKEY, answers);
+          opts.querySelectorAll('.option').forEach(function (l) { l.classList.remove('is-selected'); });
+          lab.classList.add('is-selected');
         });
 
         var span = global.document.createElement('span');
