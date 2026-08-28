@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Memory · Remember Together</title>
+  <title>Food quiz · Remember Together</title>
+  <meta name="description" content="A gentle food favourites quiz that suggests a simple meal plan and recipes." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -15,8 +16,16 @@
   </header>
 
   <main class="container page">
-    <h1 data-i18n="nav.memory">Memory</h1>
-    <p data-i18n="comingsoon">This section is coming soon.</p>
+    <h1 data-i18n="nav.quiz">Food quiz</h1>
+    <p class="intro" data-i18n="food.intro">For each food, tap how they feel. We will suggest a simple meal plan.</p>
+
+    <section class="topic">
+      <div class="actions" id="food-start-wrap">
+        <button class="btn btn-accent" type="button" id="food-start" data-i18n="food.start">Start the quiz</button>
+      </div>
+      <div id="food-card" hidden></div>
+      <div id="food-result"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -26,5 +35,6 @@
   <script src="js/storage.js"></script>
   <script src="js/translations.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/foodquiz.js"></script>
 </body>
 </html>

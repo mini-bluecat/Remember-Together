@@ -1,45 +1,43 @@
-// storage.js — safe localStorage helpers for Remember Together.
-// Everything goes through these two functions so the rest of the app
-// never has to worry about localStorage being unavailable or full.
+// storage.js — a tiny, safe localStorage wrapper.
+// Falls back to in-memory storage when localStorage is unavailable or full,
+// so the site never breaks.
 (function (global) {
   'use strict';
 
-  function isAvailable() {
-    try {
-      var key = '__rt_test__';
-      global.localStorage.setItem(key, '1');
-      global.localStorage.removeItem(key);
-      return true;
-    } catch (e) {
-      return false;
-    }
+  var memory = {};
+  var available = false;
+  try {
+    global.localStorage.setItem('__rt_test__', '1');
+    global.localStorage.removeItem('__rt_test__');
+    available = true;
+  } catch (e) {
+    available = false;
   }
 
-  var ok = isAvailable();
-
-  // Read a stored value. Returns `fallback` if nothing is stored,
-  // localStorage is unavailable, or the data is corrupt.
   function get(key, fallback) {
-    if (!ok) return fallback;
+    if (!available) {
+      return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : fallback;
+    }
     try {
       var raw = global.localStorage.getItem(key);
-      if (raw === null) return fallback;
+      if (raw === null || raw === undefined) return fallback;
       return JSON.parse(raw);
     } catch (e) {
       return fallback;
     }
   }
 
-  // Write a value. Returns true on success, false if it could not be saved.
   function set(key, value) {
-    if (!ok) return false;
+    if (!available) {
+      memory[key] = value;
+      return;
+    }
     try {
       global.localStorage.setItem(key, JSON.stringify(value));
-      return true;
     } catch (e) {
-      return false;
+      memory[key] = value;
     }
   }
 
-  global.RTStorage = { available: ok, get: get, set: set };
+  global.RTStorage = { get: get, set: set };
 })(window);

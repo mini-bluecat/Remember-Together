@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Activities · Remember Together</title>
+  <meta name="description" content="Gentle activities to enjoy together: mood check, games, writing and music." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -16,36 +17,69 @@
 
   <main class="container page">
     <h1 data-i18n="nav.activities">Activities</h1>
-    <p class="intro" data-i18n="activities.intro">Simple activities to enjoy together, made gentle and easy.</p>
+    <p class="intro" data-i18n="activities.intro">Gentle activities to enjoy together, with no pressure.</p>
 
-    <!-- Daily check-in -->
-    <section class="topic" id="checkin">
-      <h2 data-i18n="checkin.h">Daily check-in</h2>
-      <p data-i18n="checkin.intro">A gentle check-in to see how today is going. Tap the answer that fits best.</p>
-      <p class="checkin-date" id="checkin-date"></p>
-      <div id="checkin-qs"></div>
-      <p class="q-msg" id="checkin-msg" role="status"></p>
-      <p class="checkin-done" id="checkin-done" data-i18n="checkin.done" hidden>Thank you for checking in!</p>
-      <p class="checkin-again" id="checkin-again" data-i18n="checkin.done.again" hidden>You have already checked in today. You can change your answers below.</p>
-      <div class="actions">
-        <button class="btn btn-primary" type="button" id="checkin-submit" data-i18n="checkin.submit">Finish check-in</button>
-      </div>
-
-      <h3 data-i18n="checkin.history.h">Your recent check-ins</h3>
-      <ul class="history" id="checkin-history"></ul>
+    <section class="topic">
+      <h2 data-i18n="mood.h">How do you feel today?</h2>
+      <p data-i18n="mood.intro">Tap the face that fits best right now.</p>
+      <div class="mood-btns" id="mood-btns"></div>
+      <p class="q-msg" id="mood-msg" role="status"></p>
+      <p class="praise" id="mood-done" data-i18n="mood.done" hidden>Thank you for sharing. We are here for you.</p>
+      <div class="mood-history" id="mood-history" hidden></div>
     </section>
 
-    <!-- Food favourites quiz -->
-    <section class="topic" id="food">
-      <h2 data-i18n="food.h">Food favourites quiz</h2>
-      <p data-i18n="food.intro">Find out which foods they love, so you can plan meals they enjoy.</p>
+    <section class="topic">
+      <h2 data-i18n="games.h">Simple games</h2>
+      <p data-i18n="games.intro">Gentle games with no pressure. Just enjoy.</p>
 
-      <div class="actions" id="food-start-wrap">
-        <button class="btn btn-primary" type="button" id="food-start" data-i18n="food.start">Start</button>
+      <h3 data-i18n="games.match.h">Memory match</h3>
+      <p data-i18n="games.match.intro">Turn over two cards to find matching pairs.</p>
+      <div class="actions">
+        <button class="btn btn-soft" type="button" id="match-new" data-i18n="games.match.new">New game</button>
+      </div>
+      <p class="match-status"><span data-i18n="games.match.moves">Moves</span>: <span id="match-moves">0</span></p>
+      <div class="match-grid" id="match-grid"></div>
+      <p class="praise" id="match-done" data-i18n="games.match.done" hidden>You found all the pairs! Well done!</p>
+
+      <h3 data-i18n="games.whatis.h">What is this?</h3>
+      <p data-i18n="games.whatis.intro">Look at the picture, then choose its name.</p>
+      <div class="whatis-pic" id="whatis-pic"></div>
+      <div class="whatis-choices" id="whatis-choices"></div>
+      <p class="q-msg" id="whatis-msg" role="status"></p>
+      <div class="actions">
+        <button class="btn btn-soft" type="button" id="whatis-next" data-i18n="games.whatis.next" hidden>Next</button>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2 data-i18n="writing.h">Writing practice</h2>
+      <p data-i18n="writing.intro">Gentle writing keeps the mind active. Copy the sentence, then write your name and the date.</p>
+      <h3 data-i18n="writing.sentence.h">Copy this sentence</h3>
+      <p class="writing-sentence" id="writing-sentence"></p>
+      <textarea class="textarea" id="writing-sentence-input" data-i18n-placeholder="writing.copy.ph" placeholder="Write the sentence here…" rows="2"></textarea>
+
+      <div class="field" style="margin-top:14px">
+        <label for="writing-name" data-i18n="writing.name">Write your name</label>
+        <input class="input" id="writing-name" data-i18n-placeholder="writing.name.ph" placeholder="Your name" type="text" />
+      </div>
+      <div class="field">
+        <label for="writing-date" data-i18n="writing.date">Write today's date</label>
+        <input class="input" id="writing-date" data-i18n-placeholder="writing.date.ph" placeholder="Date" type="text" />
       </div>
 
-      <div id="food-card" hidden></div>
-      <div id="food-result"></div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="writing-done-btn" data-i18n="writing.finish">I'm done</button>
+        <button class="btn btn-ghost" type="button" id="writing-next" data-i18n="writing.next">Next sentence</button>
+        <button class="btn btn-ghost" type="button" id="writing-clear" data-i18n="writing.clear">Clear</button>
+      </div>
+      <p class="praise" id="writing-done" data-i18n="writing.done" hidden>Well done! Writing keeps the mind strong.</p>
+    </section>
+
+    <section class="topic">
+      <h2 data-i18n="music.h">Music &amp; memory</h2>
+      <p data-i18n="music.intro">Familiar songs can comfort and bring back happy memories. Sing along together.</p>
+      <p data-i18n="music.note">Tap a song to search for it, then sing along.</p>
+      <div id="music-list"></div>
     </section>
   </main>
 
@@ -56,7 +90,6 @@
   <script src="js/storage.js"></script>
   <script src="js/translations.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/checkin.js"></script>
-  <script src="js/foodquiz.js"></script>
+  <script src="js/activities.js"></script>
 </body>
 </html>
