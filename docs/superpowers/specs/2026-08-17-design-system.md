@@ -2,7 +2,7 @@
 
 - **Date:** 2026-08-17
 - **Status:** Approved design
-- **Applies to:** all six pages (`index`, `learn`, `care`, `memory`, `activities`, `emergency`) and the shared header/footer
+- **Applies to:** all seven pages (`index`, `learn`, `care`, `quiz`, `memory`, `activities`, `emergency`) and the shared header/footer
 
 ## Purpose
 
@@ -14,8 +14,8 @@ This is the **visual** companion to the feature/architecture spec in `2026-08-17
 
 | Question | Decision |
 |----------|----------|
-| Overall mood | **Soft & cheerful** — gentle pastels, friendly optimism, low-stress |
-| Color palette | **Lavender & Peach** (option C) |
+| Overall mood | **Soft & cheerful** — warm and friendly, low-stress |
+| Color palette | **Navy, Coral, Teal & Slate** |
 | Scope | Full design system **applied across all pages** (no separate style-guide page) |
 | Header layout | **Single compact bar** — brand + text nav + controls on one line; screen-size selector moves to the footer |
 | Large-text control | Full **"Larger text: On/Off"** button (not a compact "A+" icon) |
@@ -26,9 +26,9 @@ This is the **visual** companion to the feature/architecture spec in `2026-08-17
 ## Design principles
 
 1. **Calm & gentle** — soft shapes, rounded corners, no jarring elements.
-2. **Cheerful & warm** — lavender + peach palette, friendly rounded type.
+2. **Cheerful & warm** — navy + coral + teal palette, friendly rounded type.
 3. **Legible first** — dementia-friendly: large default text (18px), high contrast, big touch targets, obvious focus states.
-4. **Trustworthy where it matters** — danger is unambiguous red, info is clear blue, and the "not medical advice" disclaimer stays visible on every page.
+4. **Trustworthy where it matters** — danger is unambiguous red, info is clear teal-blue, and the "not medical advice" disclaimer stays visible on every page.
 
 ## Color tokens
 
@@ -36,29 +36,29 @@ All colors live as CSS custom properties in `:root`.
 
 | Token | Value | Role |
 |-------|-------|------|
-| `--bg` | `#F6F4FB` | Page background (soft lavender-tinted off-white) |
+| `--bg` | `#F5F7FA` | Page background (soft slate off-white) |
 | `--surface` | `#FFFFFF` | Cards, header, panels |
-| `--surface-alt` | `#EFEBF7` | Alternate surface (hover fills, subtle sections, table stripes) |
-| `--text` | `#393A4A` | Primary text (deep slate-indigo) |
-| `--text-soft` | `#67687A` | Secondary / muted text |
-| `--primary` | `#7B6EC4` | Lavender — buttons, links, active nav |
-| `--primary-dark` | `#5E5398` | Hover/active states, headings, brand |
-| `--primary-soft` | `#E9E4F6` | Selected / focus tint backgrounds |
-| `--accent` | `#F5B99B` | Peach — highlights, highlight cards, decorative |
-| `--accent-deep` | `#E08C6B` | Accent borders / emphasis text on peach |
-| `--secondary` | `#BAB4E0` | Periwinkle — secondary decorative elements |
-| `--border` | `#E8E4F3` | Default borders |
-| `--success` | `#3F8E78` | Teal — safe / positive / completed |
-| `--warning` | `#D89A3D` | Amber — caution |
+| `--surface-alt` | `#EDF1F6` | Alternate surface (hover fills, subtle sections, table stripes) |
+| `--text` | `#1F2933` | Primary text (deep slate) |
+| `--text-soft` | `#5C6773` | Secondary / muted text |
+| `--primary` | `#1F3A6E` | Navy — buttons, links, active nav |
+| `--primary-dark` | `#162A50` | Hover/active states, headings, brand |
+| `--primary-soft` | `#E6ECF6` | Selected / focus tint backgrounds |
+| `--accent` | `#FF6B6B` | Coral — highlights, highlight cards, decorative |
+| `--accent-deep` | `#E5484D` | Accent borders / emphasis text on coral |
+| `--secondary` | `#5BC0BE` | Teal — secondary decorative elements |
+| `--border` | `#DEE4EC` | Default borders |
+| `--success` | `#0E9488` | Teal — safe / positive / completed |
+| `--warning` | `#E0A13C` | Amber — caution |
 | `--danger` | `#C0392B` | Red — emergency / errors |
-| `--info` | `#5B8DC4` | Blue — informational |
-| `--focus` | `#5B8DC4` | Focus ring color |
+| `--info` | `#0E7490` | Teal-blue — informational |
+| `--focus` | `#0E7490` | Focus ring color |
 
 **Contrast rules**
 
-- `--text` on `--bg` passes WCAG AA (≈ 11:1) and AAA.
-- `--primary` with white text ≈ 4.5:1 — AA for buttons/links; acceptable.
-- **Never** put white text on `--accent` (peach) — contrast is too low. Peach backgrounds always use `--text` or `--accent-deep` text.
+- `--text` on `--bg` passes WCAG AA (≈ 15:1) and AAA.
+- `--primary` (navy) with white text passes AA comfortably (≈ 10:1).
+- **Never** put white text on `--accent` (coral) — contrast is too low. Coral backgrounds always use `--text` or `--accent-deep` text.
 
 ## Typography
 
@@ -104,7 +104,7 @@ All colors live as CSS custom properties in `:root`.
 
 **Radius**: `--radius-sm: 8px` (inputs), `--radius: 12px` (cards/panels, default), `--radius-lg: 16px` (large cards), `--radius-pill: 999px` (buttons/badges).
 
-**Shadow**: `--shadow-sm: 0 1px 3px rgba(57,58,74,.06)`, `--shadow: 0 2px 8px rgba(57,58,74,.08)` (default cards), `--shadow-lg: 0 6px 20px rgba(57,58,74,.12)` (raised/hover).
+**Shadow**: `--shadow-sm: 0 1px 3px rgba(31,41,51,.06)`, `--shadow: 0 2px 8px rgba(31,41,51,.08)` (default cards), `--shadow-lg: 0 6px 20px rgba(31,41,51,.12)` (raised/hover).
 
 **Border**: default `2px solid var(--border)` (2px kept for visibility/clarity). Focus ring: `3px solid var(--focus)` with 2px offset.
 
@@ -181,7 +181,7 @@ Both keep their existing `data-i18n` keys; `app.js` logic is unchanged, only the
 ### Home page
 
 - Hero: "Welcome" eyebrow label (`--primary`), H1, intro, "Choose where you would like to start".
-- Card grid: `repeat(auto-fit, minmax(240px, 1fr))`, gap `1rem`. Five cards — Learn, Care, Memory, Activities, Emergency. **Activities** uses `.card--accent`. Emergency stays a standard card for now (semantic danger styling applies when the emergency page is built in Phase 2).
+- Card grid: `repeat(auto-fit, minmax(240px, 1fr))`, gap `1rem`. Six cards — Learn, Care, Quiz & Tests, Memory, Activities, Emergency. **Activities** uses `.card--accent`. Emergency stays a standard card (semantic danger styling applies on the emergency page).
 
 ## Implementation notes
 
@@ -208,7 +208,7 @@ Open all six pages and check:
 2. Language toggle swaps all text (EN ↔ 中文).
 3. Large-text button toggles size and its own label.
 4. Screen-size selector (now in footer) switches Computer/Tablet/Phone and persists.
-5. Colors/typography are consistent; peach is never used with white text.
+5. Colors/typography are consistent; coral is never used with white text.
 6. Layout is correct at phone / tablet / computer widths.
 7. No console errors.
 
